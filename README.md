@@ -14,9 +14,9 @@
 
 바로 가기: [시스템 구성](#3-시스템-구성) · [동작 흐름](#4-동작-흐름) · [화면과 기능](#5-화면과-기능) · [설계 결정](#7-주요-설계-결정) · [문제 해결 사례](#8-문제-해결-사례) · [빠른 시작](#11-빠른-시작) · [모바일 앱 리포지토리](https://github.com/Euno6910/TravelAIPlatform-Mobile)
 
-[![Wind Road 시연 영상](docs/assets/demo-poster.jpg)](https://youtu.be/RzQJm9uAX0c)
+https://github.com/user-attachments/assets/5641f396-2a19-43d3-aa0b-1a6fcd85c893
 
-<p align="center"><sub>시연 영상. 그림을 누르면 YouTube 에서 재생된다. 홈 화면 검색, AI 일정 생성, 플래너 편집, 저장과 공유, 장바구니, 일정 관리, 모바일 앱 순서로 보여 준다.</sub></p>
+<p align="center"><sub>시연 영상. 홈 화면 검색, AI 일정 생성, 플래너 편집, 저장과 공유, 장바구니, 일정 관리, 모바일 앱 순서로 보여 준다. <a href="https://youtu.be/RzQJm9uAX0c">YouTube 에서 보기</a></sub></p>
 
 ## 목차
 
