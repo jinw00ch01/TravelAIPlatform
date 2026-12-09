@@ -1,0 +1,25 @@
+sequenceDiagram
+    autonumber
+    actor U as 사용자
+    participant W as 브라우저 (React)
+    participant G as API Gateway WebSocket
+    participant H as requestPlanHandler
+    participant Q as SQS
+    participant C as createPlanAsync
+    participant M as Gemini
+    participant D as DynamoDB travel-plans
+
+    U->>W: 요청 문장, 날짜, 인원, 고른 항공편과 숙소, 사진
+    W->>G: 연결 후 createTravelPlan 전송
+    G->>H: 라우트 호출
+    H->>Q: connectionId와 요청 본문 적재
+    H-->>W: request_received
+    Note over W: 대기 화면으로 전환, 제한 시간 타이머 시작
+    Q->>C: 메시지 전달
+    C-->>W: status_update
+    C->>M: 제약 조건과 JSON 예시가 든 프롬프트
+    M-->>C: 일정 JSON
+    C->>D: planId로 저장 (항공편, 숙소는 열을 나눠 저장)
+    C-->>W: plan_created, 이동할 주소 포함
+    W->>U: 플래너 화면에서 계획 표시
+    Note over W,C: 실패하면 error 메시지를 받고, 응답이 없으면 타이머가 대기를 끝낸다
