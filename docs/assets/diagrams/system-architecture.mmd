@@ -1,0 +1,52 @@
+flowchart LR
+    user(["사용자"])
+
+    subgraph client["브라우저"]
+        spa["React SPA<br/>홈, 플래너, 목록, 일정 관리, 장바구니"]
+    end
+
+    subgraph edge["배포와 인증"]
+        cf["CloudFront + S3<br/>정적 호스팅"]
+        cog["Cognito<br/>이메일, Google, Facebook 로그인"]
+        sync["sync-user<br/>가입 확인 트리거"]
+    end
+
+    subgraph rest["API Gateway REST"]
+        lplan["여행 계획 Lambda<br/>저장, 수정, 목록, 조회, 삭제, 결제 표시"]
+        luser["사용자 Lambda<br/>조회, 수정, 탈퇴"]
+        lsearch["검색 Lambda<br/>항공, 공항, 투어, 호텔"]
+    end
+
+    subgraph ws["API Gateway WebSocket"]
+        hreq["요청 핸들러<br/>requestPlan, requestPlanModification"]
+        sqs[["SQS 큐<br/>생성용, 수정용"]]
+        worker["비동기 Lambda<br/>createPlanAsync, modifyPlanAsync"]
+    end
+
+    subgraph db["DynamoDB"]
+        tplans[("travel-plans<br/>AI가 만든 계획")]
+        tsaved[("saved_plans<br/>사용자가 저장한 계획")]
+        tusers[("Users_Table")]
+    end
+
+    gemini["Gemini API"]
+    ext["Amadeus, Booking.com<br/>환율 API, AWS Translate"]
+    maps["Mapbox, Google Maps"]
+
+    user --> spa
+    cf -->|"정적 파일"| spa
+    spa <-->|"토큰"| cog
+    cog --> sync --> tusers
+    spa -->|"HTTPS + JWT"| lplan
+    spa --> luser
+    spa --> lsearch
+    spa <-->|"WebSocket"| hreq
+    hreq --> sqs --> worker
+    worker -->|"프롬프트"| gemini
+    worker -->|"계획 저장"| tplans
+    worker -.->|"plan_created, plan_modified"| spa
+    lplan --> tsaved
+    lplan -->|"최근 생성본 읽기"| tplans
+    luser --> tusers
+    lsearch --> ext
+    spa -->|"지도, 경로, 장소"| maps
